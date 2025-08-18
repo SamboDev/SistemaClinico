@@ -24,6 +24,13 @@ services:
     volumes: ["notifs_data:/data"]
     ports: ["3003:3003"]
 
+  sistema-clinico-frontend:
+    build: ./sistema-clinico-frontend
+    ports:
+      - "5173:80"
+    depends_on:
+      - gateway
+
   gateway:
     image: nginx:alpine
     depends_on: [ms-catalogos, ms-agenda, ms-citas, ms-notificaciones]
