@@ -1,0 +1,39 @@
+services:
+  ms-catalogos:
+    build: ./ms-catalogos
+    env_file: ./ms-catalogos/.env
+    volumes: ["catalogos_data:/data"]
+    ports: ["3000:3000"]
+
+  ms-agenda:
+    build: ./ms-agenda
+    env_file: ./ms-agenda/.env
+    volumes: ["agenda_data:/data"]
+    ports: ["3001:3001"]
+
+  ms-citas:
+    build: ./ms-citas
+    env_file: ./ms-citas/.env
+    depends_on: [ms-agenda]
+    volumes: ["citas_data:/data"]
+    ports: ["3002:3002"]
+
+  ms-notificaciones:
+    build: ./ms-notificaciones
+    env_file: ./ms-notificaciones/.env
+    volumes: ["notifs_data:/data"]
+    ports: ["3003:3003"]
+
+  gateway:
+    image: nginx:alpine
+    depends_on: [ms-catalogos, ms-agenda, ms-citas, ms-notificaciones]
+    volumes:
+      - ./gateway/nginx.conf:/etc/nginx/nginx.conf:ro
+    ports:
+      - "8080:80"
+
+volumes:
+  catalogos_data:
+  agenda_data:
+  citas_data:
+  notifs_data:
