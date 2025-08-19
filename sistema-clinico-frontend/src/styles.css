@@ -1,0 +1,62 @@
+:root {
+  --bg: #0b1420;
+  --card: #111b2a;
+  --muted: #aab4c3;
+  --primary: #2ea0ff;
+  --ok: #22c55e;
+  --warn: #f59e0b;
+  --bad: #ef4444;
+  --text: #e7edf5;
+  --border: #213044;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, "Helvetica Neue", Arial;
+  background: linear-gradient(180deg, #091220 0%, #0b1420 100%);
+  color: var(--text);
+}
+a { color: var(--primary); text-decoration: none; }
+a:hover { text-decoration: underline; }
+nav {
+  position: sticky; top: 0; z-index: 10;
+  background: rgba(9,18,32,.8);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+}
+.navwrap {
+  display: flex; align-items: center; gap: 12px;
+  max-width: 1100px; margin: 0 auto; padding: 12px 16px;
+}
+.brand { font-weight: 700; letter-spacing: .3px; margin-right: 18px; }
+.link { padding: 6px 10px; border-radius: 8px; }
+.link.active, .link:hover { background: rgba(33,48,68,.45); }
+.container { max-width: 1100px; margin: 18px auto; padding: 0 16px 40px; }
+.grid { display: grid; gap: 16px; }
+.grid.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 14px; padding: 16px;
+  box-shadow: 0 6px 22px rgba(0,0,0,.25);
+}
+.h { margin: 0 0 10px; }
+.muted { color: var(--muted); font-size: .95rem; }
+.input, .select, .btn, .textarea {
+  width: 100%; padding: 10px 12px; border-radius: 10px;
+  border: 1px solid var(--border); background: #0e1826; color: var(--text);
+}
+.inline { display: flex; gap: 10px; }
+.btn {
+  cursor: pointer; background: #153055; border-color: #234a79;
+}
+.btn.primary { background: var(--primary); border-color: #3db1ff; color: #04121e; font-weight: 700; }
+.btn.ghost { background: transparent; }
+.badge { padding: 4px 8px; border-radius: 999px; font-size: .8rem; border: 1px solid var(--border); background: #0d1a2a; display: inline-block; }
+.badge.ok { background: #0f2a1c; border-color: #244a38; color: #8df3b8; }
+.badge.warn { background: #2a1f0f; border-color: #4a3b24; color: #ffd58d; }
+.badge.bad { background: #2a1111; border-color: #4a2424; color: #ff9e9e; }
+.table { width: 100%; border-collapse: collapse; }
+.table th, .table td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); }
+.hr { height: 1px; background: var(--border); border: 0; margin: 14px 0; }
+.center { text-align: center; }
